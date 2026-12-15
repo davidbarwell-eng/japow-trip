@@ -580,6 +580,25 @@
   line-height: 1.4;
 }
 
+.cards-subheading {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.85rem;
+  color: var(--accent-blue, #38bdf8);
+  text-transform: uppercase;
+}
+
+.onsen-day {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #10b981;
+  margin-bottom: 0.25rem;
+}
+
+.item-card .onsen-warning {
+  color: #fbbf24;
+}
+
 .item-card .map-link {
   font-size: 0.8rem;
   color: var(--accent-blue, #38bdf8);

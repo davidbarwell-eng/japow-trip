@@ -25,16 +25,31 @@ const hubData = {
         map: "https://maps.google.com/?q=Ganso+Ramen+Yokocho+Sapporo"
       }
     ],
+    onsens: [
+      {
+        day: "Jan 7 — Sapporo Kokusai",
+        name: "Hoheikyo Onsen (Jozankei)",
+        note: "About 20 min from the resort, on the way back. Huge open-air baths with free-flowing water, gender-separated. Known for its curry. ¥1,300 adults, 10:00–22:30.",
+        map: "https://maps.google.com/?q=Hoheikyo+Onsen"
+      },
+      {
+        day: "Jan 8 — Rusutsu",
+        name: "Jozankei Onsen",
+        note: "On the drive home via the Nakayama Pass route (confirm the road on the day). Many ryokan offer day bathing.",
+        map: "https://maps.google.com/?q=Jozankei+Onsen"
+      },
+      {
+        day: "Jan 9 — Asarigawa",
+        name: "Asarigawa Onsen Hotel",
+        note: "Day bathing 11:00–20:00 (last entry 19:30), a 4 min walk from the ski area.",
+        map: "https://maps.google.com/?q=Asarigawa+Onsen+Hotel"
+      }
+    ],
     highlights: [
       {
         name: "Odori Park & Susukino",
         note: "Downtown Sapporo for winter lights and nightlife, a few stops north on the Namboku line from Hiragishi.",
         map: "https://maps.google.com/?q=Odori+Park+Sapporo"
-      },
-      {
-        name: "Jozankei Onsen",
-        note: "Hot spring town on the road to Sapporo Kokusai — ideal soak after riding Kokusai or Rusutsu.",
-        map: "https://maps.google.com/?q=Jozankei+Onsen"
       }
     ]
   },
@@ -121,6 +136,34 @@ const hubData = {
         map: "https://maps.google.com/?q=Odori+Morioka"
       }
     ],
+    onsens: [
+      {
+        day: "Jan 11 (Mon) — Appi",
+        name: "Appi Onsen Shirakaba no Yu",
+        note: "At the resort. ¥1,400 including towel.",
+        map: "https://maps.google.com/?q=Appi+Onsen+Shirakaba+no+Yu"
+      },
+      {
+        day: "Jan 12 (Tue) — Geto Kogen",
+        name: "Usagimori no Yu",
+        note: "Slope-side with a big open-air bath. Strict tattoo policy.",
+        map: "https://maps.google.com/?q=Geto+Kogen+Usagimori+no+Yu",
+        warning: "A 2021 source says weekday day bathing is only 11:00–13:00 — check current hours."
+      },
+      {
+        day: "Jan 13 (Wed) — Shimokura",
+        name: "Tsunagi Onsen",
+        note: "On the drive back to Morioka, overlooking Lake Gosho. Aishinkan has many baths.",
+        map: "https://maps.google.com/?q=Tsunagi+Onsen+Aishinkan"
+      },
+      {
+        day: "Optional",
+        name: "Nyuto Onsen — Tsurunoyu",
+        note: "Day bathing 10:30–15:00 (last entry 14:00), ¥1,000. Only works if we cut a ski day short.",
+        map: "https://maps.google.com/?q=Tsurunoyu+Onsen",
+        warning: "Sources disagree on the closing day (Tue vs Wed) — check before going."
+      }
+    ],
     highlights: [
       {
         name: "Morioka Castle Site Park (Iwayama)",
@@ -131,11 +174,6 @@ const hubData = {
         name: "Konyacho & the Nakatsu River",
         note: "Old merchant streets along the Nakatsu River, close to the stay. A lovely walk in the snow.",
         map: "https://maps.google.com/?q=Konyacho+Morioka"
-      },
-      {
-        name: "Tsunagi Onsen",
-        note: "Hot spring village located 25 mins outside Morioka overlooking Lake Gosho.",
-        map: "https://maps.google.com/?q=Tsunagi+Onsen"
       }
     ]
   },
@@ -446,6 +484,22 @@ function openHubDrawer(hubKey) {
   // 4. Populate Culture & Highlights Tab
   const highlightsContainer = document.getElementById("drawer-highlights-list");
   highlightsContainer.innerHTML = "";
+  const onsens = data.onsens || [];
+  if (onsens.length) {
+    highlightsContainer.innerHTML += `<h4 class="cards-subheading">♨️ Onsen by Ski Day</h4>`;
+    onsens.forEach(item => {
+      highlightsContainer.innerHTML += `
+        <div class="item-card">
+          <span class="onsen-day">${item.day}</span>
+          <h5>${item.name}</h5>
+          <p>${item.note}</p>
+          ${item.warning ? `<p class="onsen-warning">⚠️ ${item.warning}</p>` : ""}
+          <a href="${item.map}" target="_blank" class="map-link">View on Google Maps ↗</a>
+        </div>
+      `;
+    });
+    highlightsContainer.innerHTML += `<h4 class="cards-subheading">📍 Around Town</h4>`;
+  }
   data.highlights.forEach(item => {
     highlightsContainer.innerHTML += `
       <div class="item-card">
