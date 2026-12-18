@@ -134,6 +134,15 @@
             background-color: #1d4ed8;
         }
 
+        .webcam-link {
+            margin-left: 0.5rem;
+            background-color: #0f766e;
+        }
+
+        .webcam-link:hover {
+            background-color: #115e59;
+        }
+
         .map-container {
             position: relative;
             overflow: hidden;
