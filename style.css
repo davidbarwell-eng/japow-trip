@@ -653,6 +653,15 @@
   margin-bottom: 8px;
 }
 
+.snow-widget-header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.snow-widget-header a:hover {
+  text-decoration: underline;
+}
+
 .snow-data {
   display: flex;
   gap: 16px;
